@@ -9,39 +9,43 @@ class LighterRepositoryImpl @Inject constructor(
     private val service: LighterApiService
 ) : LighterRepository {
 
-    override suspend fun onLight(){
-        TODO("Not yet implemented")
+    override suspend fun onLight(): Result<Unit>{
+        return Result.success(service.onLight())
     }
 
     override suspend fun getBrightnessLevel(): Result<BrightnessLevel> {
-        TODO("Not yet implemented")
+        val result = service.getBrightnessLevel().toDomain()
+        return Result.success(result)
     }
 
     override suspend fun getColors(): Result<List<LighterColor>> {
-        TODO("Not yet implemented")
+        val result = service.getColors().map {
+            colorDto -> colorDto.toDomain()
+        }
+        return Result.success(result)
     }
 
     override suspend fun getCurrentBrightnessLevel(): Result<Int> {
-        TODO("Not yet implemented")
+        return Result.success(service.getCurrentBrightnessLevel())
     }
 
     override suspend fun getCurrentColor(): Result<LighterColor> {
-        TODO("Not yet implemented")
+        return Result.success(service.getCurrentColor().toDomain())
     }
 
     override suspend fun getState(): Result<Boolean> {
-        TODO("Not yet implemented")
+        return Result.success(service.getState())
     }
 
-    override suspend fun offLight() {
-        TODO("Not yet implemented")
+    override suspend fun offLight(): Result<Unit> {
+        return Result.success(service.offLight())
     }
 
-    override suspend fun setBrightnessLevel(level: Int) {
-        TODO("Not yet implemented")
+    override suspend fun setBrightnessLevel(level: Int): Result<Unit> {
+        return Result.success(service.setBrightnessLevel(level))
     }
 
-    override suspend fun setColor(color: String) {
-        TODO("Not yet implemented")
+    override suspend fun setColor(color: String): Result<Unit> {
+        return Result.success(service.setColor(color))
     }
 }
